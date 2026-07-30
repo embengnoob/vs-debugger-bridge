@@ -1,0 +1,22 @@
+; Static pkgdef for Breakpoint Sync VS Exporter.
+; This file is intentionally checked in so the build does not depend on the
+; Visual Studio SDK VSIX packaging targets.
+
+[$RootKey$\Packages\{2b78d963-4f71-4146-95f7-e43c16ef1dfb}]
+@="Breakpoint Sync VS Exporter"
+"InprocServer32"="$WinDir$\SYSTEM32\MSCOREE.DLL"
+"Class"="BreakpointSyncVs.BreakpointSyncPackage"
+"Assembly"="BreakpointSyncVs, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+"CodeBase"="$PackageFolder$\BreakpointSyncVs.dll"
+"AllowsBackgroundLoading"=dword:00000001
+
+; VSConstants.UICONTEXT.ShellInitialized_string
+; value 0x2 = PackageAutoLoadFlags.BackgroundLoad
+[$RootKey$\AutoLoadPackages\{f1536ef8-92ec-443c-9ed7-fdadf150da82}]
+"{2b78d963-4f71-4146-95f7-e43c16ef1dfb}"=dword:00000002
+
+[$RootKey$\InstalledProducts\BreakpointSyncVs]
+@="Breakpoint Sync VS Exporter"
+"Package"="{2b78d963-4f71-4146-95f7-e43c16ef1dfb}"
+"ProductDetails"="Exports Visual Studio 2022 source breakpoints to a shared JSON file."
+"PID"="1.0"

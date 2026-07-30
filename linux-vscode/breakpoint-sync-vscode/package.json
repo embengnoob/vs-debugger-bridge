@@ -1,0 +1,76 @@
+{
+  "name": "breakpoint-sync-vscode",
+  "displayName": "Breakpoint Sync HAL Yield Debug Lifecycle Fix",
+  "description": "Watches a shared Visual Studio debugger-state JSON file, toggles hal_sched.cpp::hal_yield(), and optionally mirrors Visual Studio debugger stop/restart events to VS Code.",
+  "version": "1.4.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:breakpointSync.reload",
+    "onCommand:breakpointSync.showStatus"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "breakpointSync.reload",
+        "title": "Breakpoint Sync: Reload Shared Breakpoint Signal Now"
+      },
+      {
+        "command": "breakpointSync.showStatus",
+        "title": "Breakpoint Sync: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Breakpoint Sync",
+      "properties": {
+        "breakpointSync.sharedFile": {
+          "type": "string",
+          "default": "/mnt/shared/breakpoint-sync/breakpoints.json",
+          "description": "Absolute Linux path to the shared breakpoints.json file written by the Visual Studio extension."
+        },
+        "breakpointSync.targetFileName": {
+          "type": "string",
+          "default": "hal_sched.cpp",
+          "description": "File name to search for in the current VS Code workspace."
+        },
+        "breakpointSync.targetFunction": {
+          "type": "string",
+          "default": "hal_yield",
+          "description": "Function name inside the target file where the VS Code breakpoint should be placed."
+        },
+        "breakpointSync.searchExclude": {
+          "type": "string",
+          "default": "**/{.git,node_modules,build,out,bin,obj}/**",
+          "description": "Glob pattern excluded when searching for the target file."
+        },
+        "breakpointSync.continueAfterRemovingBreakpoint": {
+          "type": "boolean",
+          "default": true,
+          "description": "When true, the extension runs the VS Code Continue command after removing the hal_yield breakpoint."
+        },
+        "breakpointSync.debuggerLifecycleBehavior": {
+          "type": "string",
+          "enum": [
+            "sync",
+            "doNothing"
+          ],
+          "default": "sync",
+          "description": "Controls what VS Code does when Visual Studio stops or restarts debugging. sync = stop/restart the VS Code debug session; doNothing = ignore those Visual Studio lifecycle events."
+        },
+        "breakpointSync.debuggerStopGracePeriodMs": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 0,
+          "description": "Delay before mirroring a Visual Studio stop to VS Code. This prevents a Visual Studio restart from being treated as a stop followed by a failed restart."
+        }
+      }
+    }
+  }
+}
