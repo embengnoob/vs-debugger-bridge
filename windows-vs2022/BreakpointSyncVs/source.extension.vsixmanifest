@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="BreakpointSyncVs.2b78d9634f71414695f7e43c16ef1dfb" Version="1.5.0" Language="en-US" Publisher="Local" />
+    <Identity Id="BreakpointSyncVs.2b78d9634f71414695f7e43c16ef1dfb" Version="1.5.1" Language="en-US" Publisher="Local" />
     <DisplayName>Breakpoint Sync VS Exporter</DisplayName>
     <Description xml:space="preserve">Exports Visual Studio 2022 debugger breakpoint/stop/restart state to a shared JSON file for VS Code HAL yield sync. Fixes restart detection so VS Code restarts instead of stopping.</Description>
+    <Icon>Resources\icon.png</Icon>
+    <PreviewImage>Resources\icon.png</PreviewImage>
     <Tags>debugging;breakpoint;sync</Tags>
   </Metadata>
   <Installation>

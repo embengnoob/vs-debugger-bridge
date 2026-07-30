@@ -2,7 +2,7 @@
   "name": "breakpoint-sync-vscode",
   "displayName": "Breakpoint Sync HAL Yield Debug Lifecycle Fix",
   "description": "Watches a shared Visual Studio debugger-state JSON file, toggles hal_sched.cpp::hal_yield(), and optionally mirrors Visual Studio debugger stop/restart events to VS Code.",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "publisher": "local",
   "engines": {
     "vscode": "^1.85.0"
@@ -72,5 +72,6 @@
         }
       }
     }
-  }
+  },
+  "icon": "media/icon.png"
 }
